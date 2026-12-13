@@ -20,7 +20,7 @@
 .project-overview-copy .t-h3 { font-weight: 500; color: var(--fg); max-width: 34ch; line-height: 1.35; }
 .project-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .project-facts div { padding: 20px 16px 0 0; display: grid; gap: 6px; }
-.project-facts dt { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-2); }
+.project-facts dt { font-size: 0.875rem; color: var(--fg-2); }
 .project-facts dd { font-size: 1.0625rem; font-weight: 500; }
 
 .gallery {
@@ -49,7 +49,7 @@
 
 .project-next { display: grid; gap: 14px; justify-items: start; color: var(--fg); }
 .project-next .t-display { max-width: 16ch; transition: color 0.3s; }
-.project-next:hover .t-display { color: var(--accent-ink); }
+.project-next:hover .t-display { color: var(--accent); }
 
 /* ── Lightbox ── */
 .lightbox {

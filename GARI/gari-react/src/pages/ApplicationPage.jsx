@@ -5,10 +5,10 @@ import SEO from '../components/common/SEO';
 import './ApplicationPage.css';
 
 const gains = [
-  { title: 'Flight hardware', body: 'Work on a CanSat and a 1 km rocket — real parts, real tests, real launches.' },
+  { title: 'Flight hardware', body: 'Work on a CanSat and a 1 km rocket: real parts, real tests, real launches.' },
   { title: 'National competition', body: 'Compete at the IN-SPACe 2026 National Finals in CAN-7USAT and Model Rocketry India.' },
   { title: 'Mentorship', body: 'Learn directly from senior engineers on the team who have already cleared design reviews.' },
-  { title: 'Every discipline', body: 'Aerospace, ECE, CSE, mechanical and more — on the same subsystem, in the same room.' },
+  { title: 'Every discipline', body: 'Aerospace, ECE, CSE, mechanical and more, on the same subsystem, in the same room.' },
 ];
 
 const steps = [
@@ -214,20 +214,23 @@ const ApplicationPage = () => {
       />
       <div className="apply">
         <PageHero
-          eyebrow="Recruiting · Open to all GITAM branches"
+      photo={{
+        src: '/media/pages/apply.webp',
+        alt: 'Parts of the GARI hexacopter laid out before assembly',
+        position: '62% 50%',
+      }}
           lines={['Build flight hardware,', 'not slides.']}
-          lead="Join the team designing, building and flying GARI's rocket and CanSat. First-years welcome — commitment matters more than experience."
+          lead="Join the team designing, building and flying GARI's rocket and CanSat. First-years are welcome: commitment matters more than experience."
         >
           <a href="#apply-form" className="btn btn--primary">Start your application</a>
         </PageHero>
 
         <section className="section theme-light">
           <div className="container">
-            <Head eyebrow="Why join" title="What you'll get." />
+            <Head title="What you'll get." />
             <RevealGroup className="grid-list grid-list--4">
-              {gains.map((g, i) => (
+              {gains.map((g) => (
                 <RevealItem key={g.title}>
-                  <span className="row-index">0{i + 1}</span>
                   <h3>{g.title}</h3>
                   <p>{g.body}</p>
                 </RevealItem>
@@ -336,7 +339,7 @@ const ApplicationPage = () => {
                     <Field id="skills" label="Technical skills *" error={errors.skills} hint="Software, tools and technologies you're comfortable with.">
                       <textarea id="skills" name="skills" rows="4" value={formData.skills} onChange={handleChange} className={cls('skills')} placeholder="e.g. SolidWorks, Python, C++, Arduino, PCB design" required />
                     </Field>
-                    <Field id="experience" label="Previous experience" hint="Optional — academic projects, internships or personal builds.">
+                    <Field id="experience" label="Previous experience" hint="Optional: academic projects, internships or personal builds.">
                       <textarea id="experience" name="experience" rows="4" value={formData.experience} onChange={handleChange} placeholder="Aerospace, robotics or engineering projects you've worked on" />
                     </Field>
                   </fieldset>

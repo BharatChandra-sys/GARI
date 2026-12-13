@@ -47,9 +47,13 @@ const AchievementsPage = () => (
       />
 
     <PageHero
-      eyebrow="Achievements"
+      photo={{
+        src: '/media/pages/achievements.webp',
+        alt: 'The fixed-wing aircraft GARI built, on the workbench beside its transmitter',
+        position: '50% 45%',
+      }}
       lines={['Proof,', 'not promises.']}
-      lead="Design reviews cleared, a national finals berth and six documented prototypes — the record behind the team."
+      lead="Design reviews cleared, a national finals berth and six documented prototypes. This is the record behind the team."
     >
       <a href="#archive" className="btn btn--primary">View the archive</a>
       <Link to="/contact" className="link">Talk to GARI</Link>
@@ -70,7 +74,7 @@ const AchievementsPage = () => (
 
     <section className="section theme-light">
       <div className="container">
-        <Head eyebrow="Competition record" title="The record so far." />
+        <Head title="The record so far." />
         <RevealGroup as="ol" className="record">
           {competitions.map((c) => (
             <RevealItem as="li" key={c.name} className="record-row">
@@ -95,11 +99,10 @@ const AchievementsPage = () => (
     <section id="archive" className="section theme-paper">
       <div className="container">
         <Head
-          eyebrow="Past works"
           title="Six builds. All documented."
-          lead="Open any project for its full case study — every photo and test video from the build."
+          lead="Open any project for its full case study, with every photo and test video from the build."
         />
-        <RevealGroup className="archive">
+        <RevealGroup className="archive-grid">
           {projectArchives.map((p, i) => (
             <RevealItem key={p.slug} className={i === 0 ? 'archive-item archive-item--wide' : 'archive-item'}>
               <Link to={`/achievements/${p.slug}`} className="archive-card" aria-label={`Open ${p.title}`}>
@@ -120,7 +123,6 @@ const AchievementsPage = () => (
     </section>
 
     <ClosingCTA
-      eyebrow="Sponsors & partners"
       title="Back a team that ships."
       lead="We built this archive for organisations that want proof, not promises. Founding sponsorships are open."
       primary={{ to: '/sponsors', label: 'Become a sponsor' }}

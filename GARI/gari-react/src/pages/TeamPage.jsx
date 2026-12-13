@@ -84,7 +84,7 @@ const MemberSheet = ({ member, onClose }) => {
         <button className="sheet-close" onClick={onClose} aria-label="Close">×</button>
         <Portrait member={member} className="sheet-portrait" />
         <div className="sheet-body">
-          <span className="eyebrow eyebrow--accent">{member.team} team</span>
+          <span className="eyebrow">{member.team} team</span>
           <h2 className="t-h2">{member.name}</h2>
           <p className="sheet-role">{member.role}</p>
           <p className="t-small">{member.branch} · {member.year}</p>
@@ -255,14 +255,18 @@ const TeamPage = () => {
       />
 
       <PageHero
-        eyebrow="The team"
+      photo={{
+        src: '/media/pages/team.webp',
+        alt: 'Two GARI members assembling rescue rovers at a workbench',
+        position: '62% 50%',
+      }}
         lines={['Every flight starts', 'with people.']}
         lead="30+ students across aerospace, electronics, computer science and mechanical engineering, organised into two flight programs."
       />
 
       <section className="section theme-dark team-leads-section">
         <div className="container">
-          <Head eyebrow="Leadership" title="Program leads." />
+          <Head title="Program leads." />
           <RevealGroup className="team-leads">
             {leads.map((m) => (
               <RevealItem key={m.name}>
@@ -281,7 +285,7 @@ const TeamPage = () => {
       <section className="section theme-light">
         <div className="container">
           <div className="team-toolbar">
-            <Head eyebrow="Members" title="The whole crew." />
+            <Head title="The whole crew." />
             <Reveal className="segmented segmented--light" role="tablist" aria-label="Filter team">
               {filters.map((f) => (
                 <button
@@ -325,7 +329,6 @@ const TeamPage = () => {
       </section>
 
       <ClosingCTA
-        eyebrow="Recruiting"
         title="Your name could be on this page."
         lead="GARI is open to every branch at GITAM University. Enthusiasm and commitment matter more than experience."
         primary={{ to: '/apply', label: 'Apply to join' }}

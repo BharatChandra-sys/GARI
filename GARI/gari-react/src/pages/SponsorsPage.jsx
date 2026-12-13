@@ -10,7 +10,7 @@ const tiers = [
     name: 'Title',
     role: 'Primary partner',
     benefits: [
-      'Logo on all competition hardware — CanSat and rocket',
+      'Logo on all competition hardware: CanSat and rocket',
       'Featured placement on the website homepage',
       'Named in all press releases and media coverage',
       'Acknowledged at both IN-SPACe competition events',
@@ -52,11 +52,11 @@ const tiers = [
 ];
 
 const reasons = [
-  { title: 'Two national competitions', body: 'IN-SPACe CAN-7USAT (CanSat with NavIC GNSS) and Model Rocketry India (1 km rocket) — both run by the Indian National Space Promotion and Authorization Center.' },
+  { title: 'Two national competitions', body: 'IN-SPACe CAN-7USAT (CanSat with NavIC GNSS) and Model Rocketry India (1 km rocket), both run by the Indian National Space Promotion and Authorization Center.' },
   { title: 'Reviewed and approved', body: 'PDR cleared for both programs and CDR cleared for the rocket on Sept 20, 2026. Formal milestones, not marketing.' },
-  { title: '30+ future hires', body: 'Your brand in front of engineers across aerospace, ECE, CSE and mechanical — the people the aerospace and tech industry will hire next.' },
+  { title: '30+ future hires', body: 'Your brand in front of engineers across aerospace, ECE, CSE and mechanical: the people the aerospace and tech industry will hire next.' },
   { title: 'A documented portfolio', body: 'Six prototype builds on record: rovers, a hexacopter, a fixed-wing aircraft and a gimbal system. We ship hardware.' },
-  { title: 'The GITAM platform', body: "Reach across GITAM University, Hyderabad — one of India's leading engineering institutions, with a large student and alumni network." },
+  { title: 'The GITAM platform', body: "Reach across GITAM University, Hyderabad, one of India's leading engineering institutions, with a large student and alumni network." },
   { title: 'Get in early', body: 'Founding partners get the most prominent placement and a long-term association with a team that will compete nationally for years.' },
 ];
 
@@ -90,9 +90,14 @@ const SponsorsPage = () => (
       />
 
     <PageHero
-      eyebrow="Sponsorship"
+      photo={{
+        src: '/media/pages/sponsors.webp',
+        alt: 'A sounding rocket lifting off at night on a column of orange flame and smoke',
+        credit: 'Photo: NASA/Goddard/Chris Perry, Poker Flat, 2013 (CC BY 2.0, cropped)',
+        position: '50% 75%',
+      }}
       lines={['Your logo.', 'On the pad.']}
-      lead="Back the next generation of Indian aerospace engineers — and fly with them at the IN-SPACe National Finals, Nov 17–20, 2026."
+      lead="Back the next generation of Indian aerospace engineers, and see your name on the hardware they fly."
     >
       <Link to="/contact" className="btn btn--primary">Become a sponsor</Link>
       <a href="#tiers" className="link">See the tiers</a>
@@ -100,11 +105,10 @@ const SponsorsPage = () => (
 
     <section className="section theme-light">
       <div className="container">
-        <Head eyebrow="Why GARI" title="What you're backing." lead="A technically serious team with a competition record, real hardware and a growing national profile." />
+        <Head title="What you're backing." lead="A technically serious team with a competition record, real hardware and a growing national profile." />
         <RevealGroup className="grid-list">
-          {reasons.map((r, i) => (
+          {reasons.map((r) => (
             <RevealItem key={r.title}>
-              <span className="row-index">0{i + 1}</span>
               <h3>{r.title}</h3>
               <p>{r.body}</p>
             </RevealItem>
@@ -115,7 +119,7 @@ const SponsorsPage = () => (
 
     <section id="tiers" className="section theme-paper">
       <div className="container">
-        <Head eyebrow="Tiers" title="Sponsorship packages." lead="Every tier includes logo rights and attribution. Ask for the full brochure with exact specifications." />
+        <Head title="Sponsorship packages." lead="Every tier includes logo rights and attribution. Ask for the full brochure with exact specifications." />
         <RevealGroup className="tiers">
           {tiers.map((t) => (
             <RevealItem key={t.name} className={`tier${t.featured ? ' tier--featured theme-dark' : ''}`}>
@@ -134,7 +138,6 @@ const SponsorsPage = () => (
     <section className="section theme-light">
       <div className="container">
         <Reveal className="tile founding">
-          <span className="eyebrow eyebrow--accent">Current sponsors</span>
           <h2 className="t-h1">This space is reserved for our first partner.</h2>
           <p className="t-lead">
             We're seeking founding sponsors for the 2026 competition season. Be the first organisation
@@ -150,7 +153,6 @@ const SponsorsPage = () => (
     <section className="section theme-dark">
       <div className="container cta">
         <Reveal>
-          <span className="eyebrow eyebrow--accent">Ready to partner?</span>
           <h2 className="t-display">Help us reach apogee.</h2>
           <p className="t-lead">Send us a message. We'll reply within 48 hours with the brochure, a team overview and a proposal for your organisation.</p>
           <div className="actions">

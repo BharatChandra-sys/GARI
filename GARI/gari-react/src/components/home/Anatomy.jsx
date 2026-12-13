@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
-import { Blueprint } from './Hero';
+import Blueprint from './Blueprint';
 import { ease } from '../motion';
 
 const ExplodedRocket = lazy(() => import('../3d/ExplodedRocket'));
@@ -22,7 +22,7 @@ const stops = [
   {
     key: 'overview',
     label: 'Overview',
-    title: <>Anatomy of a <em>one-kilometre</em> rocket.</>,
+    title: <>Anatomy of a one-kilometre rocket.</>,
     body: 'Four systems, each one reviewed by IN-SPACe at PDR and CDR. Scroll through them.',
     specs: [['Target apogee', '1 km'], ['Recovery events', '2'], ['Motor', 'TIVRA K-560']],
     span: null,
@@ -31,7 +31,7 @@ const stops = [
   {
     key: 'nose',
     label: 'Nose cone',
-    title: <>Nose <em>cone.</em></>,
+    title: <>Nose cone.</>,
     body: 'Part of a composite airframe in fibreglass and carbon fibre, optimised for drag, strength and the mass budget.',
     specs: [['Airframe', 'Fibreglass + carbon fibre'], ['Review', 'CDR cleared']],
     span: [100, 370],
@@ -40,7 +40,7 @@ const stops = [
   {
     key: 'avionics',
     label: 'Avionics bay',
-    title: <>Avionics <em>bay.</em></>,
+    title: <>Avionics bay.</>,
     body: 'A custom flight computer for data acquisition, apogee detection and deployment logic, streaming live telemetry to our own ground station.',
     specs: [['Flight computer', 'Custom, in-house'], ['Apogee detection', 'On board'], ['Telemetry', 'Live RF downlink']],
     span: [370, 570],
@@ -49,7 +49,7 @@ const stops = [
   {
     key: 'recovery',
     label: 'Recovery',
-    title: <>Recovery, <em>twice.</em></>,
+    title: <>Recovery, twice.</>,
     body: 'A drogue opens at apogee to stabilise the fall, then the main opens for a slow, safe landing.',
     specs: [['First event', 'Drogue at apogee'], ['Second event', 'Main'], ['Separation', 'Mechanical']],
     span: [570, 790],
@@ -58,7 +58,7 @@ const stops = [
   {
     key: 'motor',
     label: 'Propulsion',
-    title: <>TIVRA <em>K-560.</em></>,
+    title: <>TIVRA K-560.</>,
     body: 'One solid grain. Everything after burnout is a coast to apogee on momentum alone.',
     specs: [['Peak thrust', '1,030 N'], ['Total impulse', '1,960 N·s'], ['Burn time', '3.5 s'], ['Casing', 'Ø94 × 313 mm']],
     span: [880, 1122],

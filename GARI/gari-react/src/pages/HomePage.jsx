@@ -132,7 +132,7 @@ const HomePage = () => {
             <div className="vehicles-main">
               <Reveal className="head">
                 <span className="eyebrow">Two vehicles, one launch window</span>
-                <h2 id="vehicles-title" className="t-display">A rocket, and the <em>satellite</em> beside it.</h2>
+                <h2 id="vehicles-title" className="t-display">A rocket, and the satellite beside it.</h2>
               </Reveal>
               {vehicles.map((v, i) => (
                 <Reveal key={v.name} className="vehicle">
@@ -165,7 +165,7 @@ const HomePage = () => {
           <div className="container">
             <Reveal className="head">
               <span className="eyebrow">Before the big one</span>
-              <h2 id="archive-title" className="t-display">Six builds that <em>taught us how.</em></h2>
+              <h2 id="archive-title" className="t-display">Six builds that taught us how.</h2>
             </Reveal>
             <RevealGroup as="ol" className="index" stagger={0.05}>
               {projectArchives.map((p, i) => (
@@ -190,7 +190,7 @@ const HomePage = () => {
           <div className="closing-shade" aria-hidden="true" />
           <div className="container closing-inner">
             <Reveal>
-              <h2 className="t-hero">The next one<br />needs <em>you.</em></h2>
+              <h2 className="t-hero">The next one<br />needs you.</h2>
             </Reveal>
             <div className="closing-doors">
               <Link to="/apply" className="door">

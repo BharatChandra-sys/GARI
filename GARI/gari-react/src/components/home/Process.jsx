@@ -22,7 +22,7 @@ const Process = () => {
       <div className="container">
         <Reveal className="head">
           <span className="eyebrow">How we work</span>
-          <h2 id="process-title" className="t-display">From CAD <em>to countdown.</em></h2>
+          <h2 id="process-title" className="t-display">From CAD to countdown.</h2>
         </Reveal>
         <div className="process-track" ref={ref}>
           <div className="process-line" aria-hidden="true">

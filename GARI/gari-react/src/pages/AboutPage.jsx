@@ -7,7 +7,7 @@ import './AboutPage.css';
 const principles = [
   {
     title: 'Engineer from first principles',
-    body: 'Every subsystem — telemetry, recovery, structures — is designed from scratch. We prototype fast, test hard and iterate until it works at altitude.',
+    body: 'Every subsystem (telemetry, recovery, structures) is designed from scratch. We prototype fast, test hard and iterate until it works at altitude.',
   },
   {
     title: 'Test what you fly',
@@ -84,7 +84,7 @@ const AboutPage = () => (
     <PageHero
       eyebrow="Est. 2024 · GITAM University"
       lines={['A student team', 'that ships hardware.']}
-      lead="GARI — the GITAM Aerospace Rocketry Initiative — gives engineering students a serious place to design, build and fly aerospace systems."
+      lead="GARI, the GITAM Aerospace Rocketry Initiative, gives engineering students a serious place to design, build and fly aerospace systems."
     />
 
     <section className="theme-dark about-visual">
@@ -111,7 +111,7 @@ const AboutPage = () => (
             We compete at the national level in two IN-SPACe 2026 competitions: the CAN-7USAT CanSat
             program, with NavIC GNSS and real-time telemetry, and the Model Rocketry India Student
             Competition, targeting a 1 km apogee. Alongside them we have built rovers, multirotors,
-            a fixed-wing aircraft and a thrust-vectoring gimbal — all documented in our archive.
+            a fixed-wing aircraft and a thrust-vectoring gimbal, all documented in our archive.
           </p>
           <div className="actions">
             <SmartLink to="/team" className="link">Meet the team</SmartLink>
@@ -145,11 +145,10 @@ const AboutPage = () => (
     {/* Principles */}
     <section className="section theme-light">
       <div className="container">
-        <Head eyebrow="What drives us" title="Three principles." />
+        <Head title="Three principles." />
         <RevealGroup className="rows">
-          {principles.map((p, i) => (
+          {principles.map((p) => (
             <RevealItem key={p.title} className="row">
-              <span className="row-index">0{i + 1}</span>
               <h3 className="row-title">{p.title}</h3>
               <p className="row-body">{p.body}</p>
             </RevealItem>
@@ -161,7 +160,7 @@ const AboutPage = () => (
     {/* Timeline */}
     <section className="section theme-paper">
       <div className="container">
-        <Head eyebrow="Our story" title="Zero to national finals in under two years." />
+        <Head title="Zero to national finals in under two years." />
         <RevealGroup className="story">
           {story.map((s) => (
             <RevealItem key={s.year} className="story-item">
@@ -178,7 +177,6 @@ const AboutPage = () => (
     <section className="section theme-light">
       <div className="container">
         <Head
-          eyebrow="Structure"
           title="Six divisions. One mission."
           lead="Every subsystem has an owner. This is how GARI is organised."
         />
@@ -194,7 +192,6 @@ const AboutPage = () => (
     </section>
 
     <ClosingCTA
-      eyebrow="Partner with us"
       title="Invest in India's next aerospace engineers."
       lead="We're looking for sponsors, industry partners and mentors who want to see students fly real hardware."
       primary={{ to: '/sponsors', label: 'Sponsorship tiers' }}

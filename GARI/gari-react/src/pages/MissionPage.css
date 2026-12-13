@@ -17,7 +17,7 @@
   gap: 14px;
   align-content: start;
 }
-.roadmap-term { font-family: var(--mono); font-size: 0.8125rem; color: var(--accent); }
+.roadmap-term { font-size: 0.875rem; color: var(--accent); }
 .roadmap-col ul { list-style: none; display: grid; gap: 0; margin-top: 8px; }
 .roadmap-col li {
   padding: 14px 0;

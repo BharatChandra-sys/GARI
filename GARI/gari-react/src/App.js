@@ -36,7 +36,7 @@ const nameFor = (path) => pageNames[path] || (path.startsWith('/achievements/') 
 const wipeY = { idle: '100%', cover: '0%', reveal: '-100%' };
 
 /*
-  Route change = a cobalt sheet rises over the old page, the route swaps underneath,
+  Route change = a charcoal sheet rises over the old page, the route swaps underneath,
   and the sheet leaves through the top. The swap is held until the page is covered.
 */
 const AnimatedRoutes = () => {

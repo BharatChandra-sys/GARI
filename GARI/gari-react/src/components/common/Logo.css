@@ -1,7 +1,7 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  font-family: var(--display);
+  font-family: var(--wordmark);
   font-weight: 800;
   font-stretch: 125%;
   letter-spacing: 0.04em;

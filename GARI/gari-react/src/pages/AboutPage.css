@@ -26,13 +26,12 @@
 .story-year {
   font-family: var(--display);
   font-weight: 600;
-  font-stretch: 112%;
   letter-spacing: -0.035em;
   font-size: var(--fs-h1);
   line-height: 1;
   color: var(--fg-3);
 }
-.story-item:last-child .story-year { color: var(--accent-ink); }
+.story-item:last-child .story-year { color: var(--accent); }
 
 @media (max-width: 767px) {
   .about-visual-img { aspect-ratio: 4 / 3; }

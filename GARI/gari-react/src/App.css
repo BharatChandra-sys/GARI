@@ -14,15 +14,14 @@ main { position: relative; display: block; }
   display: flex;
   align-items: flex-end;
   padding: var(--gutter);
-  background: var(--accent);
-  color: #fff;
+  background: var(--graphite);
+  color: var(--white);
   pointer-events: none;
   will-change: transform;
 }
 .wipe span {
   font-family: var(--display);
-  font-weight: 600;
-  font-stretch: 118%;
+  font-weight: 500;
   font-size: var(--fs-hero);
   letter-spacing: -0.04em;
   line-height: 0.95;

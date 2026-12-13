@@ -15,7 +15,7 @@ const pillars = [
   },
   {
     title: 'Learn from every failure',
-    body: 'Every prototype is a learning instrument. Failures are documented, root-caused and fixed. That loop is how we grow — and how aerospace engineering works.',
+    body: 'Every prototype is a learning instrument. Failures are documented, root-caused and fixed. That loop is how we grow, and how aerospace engineering works.',
   },
   {
     title: 'Compete to stay honest',
@@ -76,7 +76,7 @@ const MissionPage = () => (
         dateModified="2026-10-20"
         breadcrumbs={[{ name: 'Mission', url: 'https://gari.live/mission' }]}
         faq={[
-          { q: 'What is GARI\'s mission?', a: 'GARI\'s mission is to create a platform where GITAM students design, build, and fly aerospace systems — competing at the national level and building real skills for India\'s next generation of aerospace engineers.' },
+          { q: 'What is GARI\'s mission?', a: 'GARI\'s mission is to create a platform where GITAM students design, build, and fly aerospace systems, competing at the national level and building real skills for India\'s next generation of aerospace engineers.' },
           { q: "What are GARI's goals for 2026?", a: "GARI's 2026 goals include competing in both IN-SPACe CAN-7USAT 2026 and IN-SPACe Model Rocketry India Student Competition 2026, completing CanSat with NavIC GNSS, launching a model rocket to 1km apogee, and deploying real-time ground station software." },
           { q: "What is GARI's long-term vision?", a: "GARI aims to become one of India's most competitive student aerospace teams, contribute open-source aerospace tooling, and enable GITAM graduates to enter ISRO, IN-SPACe, and aerospace startups with hands-on engineering experience." },
           { q: 'Why does GARI participate in competitions?', a: 'External competitions like IN-SPACe CAN-7USAT and Model Rocketry India give GARI hard deadlines and technical requirements, pushing the team to build systems that actually work under pressure — the best way to develop real engineering judgment.' },
@@ -95,7 +95,12 @@ const MissionPage = () => (
       />
 
     <PageHero
-      eyebrow="Our mission"
+      photo={{
+        src: '/media/pages/mission.webp',
+        alt: 'Long-exposure photograph of a sounding rocket climbing over snow into broken cloud',
+        credit: 'Photo: NASA Goddard, Poker Flat, January 2017',
+        position: '50% 85%',
+      }}
       lines={['Engineers who ship,', 'not just study.']}
       lead="We exist so GITAM students can design, build and fly aerospace systems before they graduate."
     />
@@ -106,7 +111,7 @@ const MissionPage = () => (
         <ScrollText
           as="blockquote"
           className="t-display mission-quote"
-          text="To create a platform where GITAM students design, build and fly aerospace systems — competing at the national level and laying the foundation for India's next generation of aerospace engineers."
+          text="To create a platform where GITAM students design, build and fly aerospace systems, competing at the national level and laying the foundation for India's next generation of aerospace engineers."
         />
         <Reveal className="mission-note">
           <p className="t-lead">
@@ -119,11 +124,10 @@ const MissionPage = () => (
 
     <section className="section theme-paper">
       <div className="container">
-        <Head eyebrow="Six pillars" title="What we stand for." />
+        <Head title="What we stand for." />
         <RevealGroup className="grid-list grid-list--2 pillars">
-          {pillars.map((p, i) => (
+          {pillars.map((p) => (
             <RevealItem key={p.title}>
-              <span className="row-index">0{i + 1}</span>
               <h3>{p.title}</h3>
               <p>{p.body}</p>
             </RevealItem>
@@ -134,7 +138,7 @@ const MissionPage = () => (
 
     <section className="section theme-dark">
       <div className="container">
-        <Head eyebrow="Roadmap" title="Where we're headed." lead="Concrete goals, by time horizon." />
+        <Head title="Where we're headed." lead="Concrete goals, by time horizon." />
         <RevealGroup className="roadmap">
           {roadmap.map((r) => (
             <RevealItem key={r.term} className="roadmap-col">
@@ -151,9 +155,8 @@ const MissionPage = () => (
 
     <ClosingCTA
       theme="light"
-      eyebrow="Aligned with us?"
       title="Build what's next with GARI."
-      lead="Sponsors, research partners and students who want to fly real hardware — we'd love to hear from you."
+      lead="Sponsors, research partners and students who want to fly real hardware: we'd love to hear from you."
       primary={{ to: '/contact', label: 'Get in touch' }}
       secondary={{ to: '/competitions', label: 'See our competition programs' }}
     />

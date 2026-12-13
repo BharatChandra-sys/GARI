@@ -18,7 +18,7 @@
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
 }
-.apply-steps .t-mono { color: var(--accent-ink); padding-top: 2px; }
+.apply-steps .t-mono { color: var(--accent); padding-top: 2px; }
 
 .apply-card {
   border-radius: var(--r-lg);
@@ -27,10 +27,7 @@
 .apply-form { display: grid; gap: 36px; }
 .apply-form fieldset { border: 0; display: grid; gap: 18px; }
 .apply-form legend {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--fg-2);
   margin-bottom: 18px;
 }

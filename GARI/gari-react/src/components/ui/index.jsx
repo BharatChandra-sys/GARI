@@ -5,16 +5,31 @@ import { LineReveal, Reveal, ease, useScrollMap } from '../motion';
 import { milestones } from '../../data/milestones';
 import './ui.css';
 
-/* Inner-page hero: eyebrow, line-revealed title, lead and actions. */
-export const PageHero = ({ eyebrow, lines, lead, theme = 'dark', size = 'display', children }) => (
-  <section className={`page-hero theme-${theme}`}>
+/*
+  Inner-page hero. With a photo it follows the home hero: words on the left,
+  one real photograph bleeding in from the right (above the words on phones).
+*/
+export const PageHero = ({ eyebrow, lines, lead, theme = 'dark', photo, children }) => (
+  <section className={`page-hero theme-${theme}${photo ? ' page-hero--photo' : ''}`}>
+    {photo && (
+      <div className="page-photo">
+        <motion.img
+          src={photo.src}
+          alt={photo.alt}
+          style={{ objectPosition: photo.position }}
+          initial={{ opacity: 0, scale: 1.05 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.4, ease: ease.out }}
+        />
+      </div>
+    )}
     <div className="container">
       {eyebrow && (
         <Reveal y={12}>
-          <span className="eyebrow eyebrow--accent">{eyebrow}</span>
+          <span className="eyebrow">{eyebrow}</span>
         </Reveal>
       )}
-      <LineReveal as="h1" className={size === 'hero' ? 't-hero' : 't-display'} lines={lines} />
+      <LineReveal as="h1" className="t-page" lines={lines} />
       {lead && (
         <Reveal delay={0.25}>
           <p className="t-lead">{lead}</p>
@@ -26,15 +41,15 @@ export const PageHero = ({ eyebrow, lines, lead, theme = 'dark', size = 'display
         </Reveal>
       )}
     </div>
+    {photo && photo.credit && <p className="page-credit container">{photo.credit}</p>}
   </section>
 );
 
 /* Section heading block. */
-export const Head = ({ eyebrow, title, lead, center, as = 'h2', className = 't-h1' }) => {
+export const Head = ({ title, lead, center, as = 'h2', className = 't-h1' }) => {
   const Tag = as;
   return (
     <Reveal className={`head${center ? ' center' : ''}`}>
-      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
       <Tag className={className}>{title}</Tag>
       {lead && <p className="t-lead">{lead}</p>}
     </Reveal>
@@ -50,11 +65,10 @@ export const SmartLink = ({ to, className, children, ...rest }) =>
   );
 
 /* Closing call-to-action band used at the bottom of most pages. */
-export const ClosingCTA = ({ eyebrow, title, lead, primary, secondary, theme = 'dark' }) => (
+export const ClosingCTA = ({ title, lead, primary, secondary, theme = 'dark' }) => (
   <section className={`section theme-${theme}`}>
     <div className="container cta">
       <Reveal>
-        {eyebrow && <span className="eyebrow eyebrow--accent">{eyebrow}</span>}
         <h2 className="t-display">{title}</h2>
         {lead && <p className="t-lead">{lead}</p>}
         <div className="actions">

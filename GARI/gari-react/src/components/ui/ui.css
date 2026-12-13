@@ -32,15 +32,15 @@
 }
 .track-dot--done { background: var(--accent); border-color: var(--accent); }
 .track-dot--active,
-.track-dot--next { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(43, 91, 255, 0.18); }
+.track-dot--next { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(240, 199, 149, 0.18); }
 .track-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--fg-2); }
 .track-status { font-size: 0.75rem; font-weight: 500; color: var(--fg-3); }
 .track-status--done { color: var(--fg); }
 .track-status--active,
 .track-status--next { color: var(--accent); }
 .theme-light .track-status--next, .theme-paper .track-status--next,
-.theme-light .track-status--active, .theme-paper .track-status--active { color: var(--accent-ink); }
-.track-code { font-family: var(--display); font-weight: 600; font-stretch: 112%; letter-spacing: -0.03em; font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem); line-height: 1; margin-top: 12px; }
+.theme-light .track-status--active, .theme-paper .track-status--active { color: var(--accent); }
+.track-code { font-family: var(--display); font-weight: 600; letter-spacing: -0.03em; font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem); line-height: 1; margin-top: 12px; }
 .track-title { font-weight: 500; }
 .track-detail { font-size: 0.9375rem; color: var(--fg-2); }
 .track-item--upcoming .track-code { color: var(--fg-3); }

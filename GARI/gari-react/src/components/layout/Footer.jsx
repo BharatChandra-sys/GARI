@@ -96,7 +96,7 @@ const Footer = () => {
           <div className="footer-brand">
             <Logo size="small" variant="white" />
             <p className="footer-blurb" itemProp="description">
-              GITAM Aerospace Rocketry Initiative — the student rocketry and CanSat team at
+              GITAM Aerospace Rocketry Initiative, the student rocketry and CanSat team at
               GITAM University, Hyderabad. Competing at the IN-SPACe 2026 National Finals.
             </p>
             <form className="footer-form" onSubmit={handleNewsletterSubmit} aria-label="Newsletter subscription">
@@ -141,7 +141,7 @@ const Footer = () => {
         </div>
 
         <div className="footer-bottom">
-          <p>© 2026 GARI — GITAM Aerospace Rocketry Initiative.</p>
+          <p>© 2026 GARI, GITAM Aerospace Rocketry Initiative.</p>
           <p itemScope itemType="https://schema.org/PostalAddress">
             <a href="https://www.gitam.edu" target="_blank" rel="noopener noreferrer">GITAM University</a>,{' '}
             <span itemProp="addressLocality">Hyderabad</span>, <span itemProp="addressRegion">Telangana</span>,{' '}
