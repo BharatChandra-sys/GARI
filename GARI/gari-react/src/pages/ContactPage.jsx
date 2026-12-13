@@ -170,10 +170,8 @@ const ContactPage = () => {
       />
 
       <PageHero
-        eyebrow="Contact"
         lines={["Let's talk."]}
-        size="hero"
-        lead="Sponsorship, collaboration, media or membership — we reply within 48 hours."
+        lead="Sponsorship, collaboration, media or membership. We reply within 48 hours."
       />
 
       <section className="section theme-paper">
@@ -234,7 +232,7 @@ const ContactPage = () => {
               </button>
               {errors.general && <div className="notice notice--err">{errors.general}</div>}
               {submitStatus === 'success' && (
-                <div className="notice notice--ok" role="status">Thanks — your message is on its way. We'll get back to you soon.</div>
+                <div className="notice notice--ok" role="status">Thanks, your message is on its way. We'll get back to you soon.</div>
               )}
               {submitStatus === 'error' && !errors.general && (
                 <div className="notice notice--err">Failed to send. Try again or email contact@gari.live directly.</div>

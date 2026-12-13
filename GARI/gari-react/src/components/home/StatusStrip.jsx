@@ -48,9 +48,9 @@ const StatusStrip = () => {
           <Reveal>
             <span className="eyebrow">{FINALS.name}</span>
             <h2 id="count-title" className="t-display">
-              {before && <>Kushinagar, <em>in</em></>}
-              {during && <>On the range <em>now.</em></>}
-              {!before && !during && <>Flown at <em>Kushinagar.</em></>}
+              {before && <>Kushinagar, in</>}
+              {during && <>On the range now.</>}
+              {!before && !during && <>Flown at Kushinagar.</>}
             </h2>
           </Reveal>
           <p className="count-where">

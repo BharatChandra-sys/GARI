@@ -15,7 +15,7 @@
   gap: 14px;
 }
 .boot-word {
-  font-family: var(--display);
+  font-family: var(--wordmark);
   font-weight: 800;
   font-stretch: 125%;
   font-size: clamp(3rem, 2rem + 3.6vw, 4.75rem);
@@ -63,7 +63,7 @@
 .boot-bar span {
   display: block;
   height: 100%;
-  background: var(--accent-hi);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
 }

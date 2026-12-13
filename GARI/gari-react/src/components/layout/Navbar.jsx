@@ -62,7 +62,7 @@ const Navbar = () => {
         <nav className="nav-inner" aria-label="GARI main navigation">
           <Link to="/" className="nav-logo" aria-label="GARI — GITAM Aerospace Rocketry Initiative, home">
             <Logo size="small" variant="white" />
-            <span className="nav-sub">GITAM · HYDERABAD</span>
+            <span className="nav-sub">GITAM Hyderabad</span>
           </Link>
 
           <ul className="nav-links">

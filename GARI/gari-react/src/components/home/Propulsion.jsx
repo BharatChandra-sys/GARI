@@ -52,7 +52,7 @@ const Propulsion = () => {
         <Reveal className="prop-head">
           <span className="eyebrow">Propulsion</span>
           <h2 id="prop-title" className="t-hero">
-            3.5 seconds<br />of <em>fire.</em>
+            3.5 seconds<br />of fire.
           </h2>
           <p className="t-lead">
             That is all the motor gets. One solid grain, 1,030 newtons at peak, and everything

@@ -22,12 +22,12 @@ const Viewer = () => {
     <div className="viewer theme-dark">
       {ok ? (
         <Suspense fallback={null}>
-          <RocketScene mode="inspect" />
+          <RocketScene />
         </Suspense>
       ) : (
         <img src="/rocket-cdr.webp" alt="GARI model rocket CDR render" />
       )}
-      <span className="viewer-hint t-mono">{ok ? 'DRAG TO ROTATE // CDR GEOMETRY' : 'CDR GEOMETRY'}</span>
+      <span className="viewer-hint t-mono">{ok ? 'Drag to rotate' : 'CDR render'}</span>
     </div>
   );
 };
@@ -40,8 +40,8 @@ const programs = {
     status: 'PDR cleared · CDR in progress',
     title: 'A satellite the size of a soda can.',
     intro: [
-      "A CanSat is a 330 ml satellite — the diameter of a soda can — that carries a full instrument suite, is released at around 1,000 m and transmits live data as it descends under parachute. Every subsystem has to survive launch loads, work in flight and return usable data to the ground.",
-      "Ours tracks its position with NavIC, India's own satellite navigation constellation — one of the few student CanSats in the country to use it instead of GPS. A ground station we wrote ourselves handles live telemetry, mission logging and post-flight analysis.",
+      "A CanSat is a 330 ml satellite, the diameter of a soda can, that carries a full instrument suite, is released at around 1,000 m and transmits live data as it descends under parachute. Every subsystem has to survive launch loads, work in flight and return usable data to the ground.",
+      "Ours tracks its position with NavIC, India's own satellite navigation constellation, one of the few student CanSats in the country to use it instead of GPS. A ground station we wrote ourselves handles live telemetry, mission logging and post-flight analysis.",
     ],
     stats: [
       { value: '330', unit: 'ml', label: 'Form factor' },
@@ -160,7 +160,7 @@ const ProgramPanel = ({ p }) => (
             <img src="/rocket-cdr.webp" alt="GARI model rocket — CDR design render showing nose cone, payload bay and fin can" width="1630" height="449" loading="lazy" decoding="async" />
           </Reveal>
           <div className="comp-motor-grid">
-            <Head eyebrow="Propulsion" title="TIVRA K-560." lead="A compact solid motor with smooth, sustained thrust — the right balance of size and performance for a 1 km flight." />
+            <Head title="TIVRA K-560." lead="A compact solid motor with smooth, sustained thrust: the right balance of size and performance for a 1 km flight." />
             <Reveal>
               <table className="spec-table">
                 <tbody>
@@ -177,7 +177,7 @@ const ProgramPanel = ({ p }) => (
 
     <section className="section theme-light">
       <div className="container">
-        <Head eyebrow="Sequence" title={p.profileTitle} />
+        <Head title={p.profileTitle} />
         <RevealGroup as="ol" className="profile">
           {p.profile.map((s, i) => (
             <RevealItem as="li" key={s.t} className="profile-step">
@@ -192,18 +192,17 @@ const ProgramPanel = ({ p }) => (
 
     <section className="section theme-paper">
       <div className="container">
-        <Head eyebrow="Mission status" title="Where we are in the program." />
+        <Head title="Where we are in the program." />
         <MilestoneTrack items={p.timeline} />
       </div>
     </section>
 
     <section className="section theme-light">
       <div className="container">
-        <Head eyebrow="Subsystems" title={p.subsystemsTitle} />
+        <Head title={p.subsystemsTitle} />
         <RevealGroup className="rows">
-          {p.subsystems.map((s, i) => (
+          {p.subsystems.map((s) => (
             <RevealItem key={s.name} className="row">
-              <span className="row-index">{String(i + 1).padStart(2, '0')}</span>
               <div>
                 <h3 className="row-title">{s.name}</h3>
                 <p className="t-small comp-lead">{s.lead}</p>
@@ -260,7 +259,12 @@ const CompetitionsPage = () => {
       />
 
       <PageHero
-        eyebrow="IN-SPACe 2026 National Competitions"
+      photo={{
+        src: '/media/pages/competitions.webp',
+        alt: 'Five sounding rockets launched minutes apart, recorded as light trails in one photograph',
+        credit: 'Photo: NASA Goddard, five launches from Wallops Island, 2012',
+        position: '50% 80%',
+      }}
         lines={['Two missions.', 'One launch window.']}
         lead="A CanSat and a model rocket, engineered side by side for the National Finals in Kushinagar, November 17–20, 2026."
       />
@@ -300,7 +304,6 @@ const CompetitionsPage = () => {
       </AnimatePresence>
 
       <ClosingCTA
-        eyebrow="Partner with GARI"
         title="Put your name on the flight."
         lead="Sponsors appear on the rocket airframe, the CanSat and the team at the National Finals."
         primary={{ to: '/sponsors', label: 'Sponsorship tiers' }}

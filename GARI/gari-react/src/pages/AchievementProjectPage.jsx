@@ -86,7 +86,7 @@ const AchievementProjectPage = () => {
         />
         <section className="page-hero">
           <div className="container">
-            <span className="eyebrow eyebrow--accent">404</span>
+            <span className="eyebrow">404</span>
             <h1 className="t-display">That project doesn't exist.</h1>
             <p className="t-lead">The archive may have moved or the link may be outdated.</p>
             <div className="actions">
@@ -128,7 +128,7 @@ const AchievementProjectPage = () => {
             <Link to="/achievements" className="link project-back">Archive</Link>
           </Reveal>
           <Reveal y={12}>
-            <span className="eyebrow eyebrow--accent">{project.year} · {project.category}</span>
+            <span className="eyebrow">{project.year} · {project.category}</span>
           </Reveal>
           <LineReveal as="h1" className="t-display" lines={[project.title]} />
           <Reveal delay={0.2}>

@@ -15,7 +15,7 @@
   transition: color 0.2s;
   overflow-wrap: anywhere;
 }
-.channel-link:hover { color: var(--accent-ink); }
+.channel-link:hover { color: var(--accent); }
 .contact-address { display: grid; gap: 10px; }
 .contact-address address { font-style: normal; color: var(--fg-2); line-height: 1.6; }
 

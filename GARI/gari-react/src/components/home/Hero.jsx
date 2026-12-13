@@ -1,291 +1,173 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ease, useScrollMap } from '../motion';
-import { FINALS } from '../../data/milestones';
-
-const RocketScene = lazy(() => import('../3d/RocketScene'));
-
-const APOGEE_M = 1000;
-// Fraction of apogee reached at hero progress p: fast off the pad, slowing into the coast.
-const climb = (p) => {
-  const t = Math.min(1, Math.max(0, (p - 0.36) / 0.5));
-  return 1 - (1 - t) * (1 - t);
-};
-const PHASES = [
-  [0.32, 'On the pad'],
-  [0.37, 'Ignition'],
-  [0.76, 'Boost'],
-  [0.86, 'Coast'],
-  [2, 'Apogee'],
-];
-
-/* Deterministic star field: no Math.random at render, so SSR/pre-render stays stable. */
-const STARS = Array.from({ length: 46 }, (_, i) => ({
-  left: `${(i * 61.8) % 100}%`,
-  top: `${(i * 37.3) % 78}%`,
-  size: 1 + (i % 3) * 0.5,
-  o: 0.35 + ((i * 7) % 10) / 16,
-}));
-
-const draw = (delay, duration = 1.4) => ({
-  initial: { pathLength: 0, opacity: 0 },
-  animate: { pathLength: 1, opacity: 1 },
-  transition: { pathLength: { duration, ease: ease.inOut, delay }, opacity: { duration: 0.2, delay } },
-});
-
-const BODY = 'M100 210 C 190 180 290 158 370 156 L 570 156 L 600 148 L 1100 148 L 1100 272 L 600 272 L 570 264 L 370 264 C 290 262 190 240 100 210 Z';
+import { animate, motion, useMotionValue, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useScrollMap } from '../motion';
 
 /*
-  Side elevation traced from the CDR geometry. Callouts carry only reviewed data.
-  upright: nose up (rotated into a 420 × 1200 box). focus: [x0, x1] span along the body to tint.
+  One long-exposure photograph of a real launch (NASA/Jamie Adkins, public domain).
+  Two plates of the same frame: the sky before ignition, and the finished exposure.
+  The finished plate is uncovered from the pad upward, so the light trail burns in,
+  and scrolling tilts the camera from the pad to the top of the arc.
+  All coordinates below are pixels in the 1600 × 2380 source frame.
 */
-export const Blueprint = ({ labels = true, animate = true, upright = false, focus }) => {
-  const d = (delay, dur) => (animate ? draw(delay, dur) : {});
-  const art = (
-    <>
-      {focus && (
-        <>
-          <defs>
-            <clipPath id="bp-body-clip"><path d={BODY} /></clipPath>
-          </defs>
-          {/* Clip on a static group: motion's x is a transform, which would drag a clip set on the rect. */}
-          <g clipPath="url(#bp-body-clip)">
-            <motion.rect
-              className="bp-focus"
-              y="0"
-              height="420"
-              initial={false}
-              animate={{ attrX: focus[0], width: focus[1] - focus[0] }}
-              transition={{ type: 'spring', stiffness: 140, damping: 24 }}
-            />
-          </g>
-        </>
-      )}
-      {drawing(d, labels)}
-    </>
-  );
-  return (
-    <svg className="bp" viewBox={upright ? '0 0 420 1200' : '0 0 1200 420'} fill="none" aria-hidden="true">
-      {upright ? <g transform="translate(420 0) rotate(90)">{art}</g> : art}
-    </svg>
-  );
+const IMG = { w: 1600, h: 2380 };
+const PAD = { x: 1175, y: 2230 };
+const APOGEE_X = 600;
+const TOP_Y = 380; // just above the highest stage trail
+const VIEW_TOP = 230; // where the camera comes to rest
+
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (p, a, b) => {
+  const t = clamp((p - a) / (b - a), 0, 1);
+  return t * t * (3 - 2 * t);
 };
 
-const drawing = (d, labels) => (
-  <>
-      <g stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke">
-        <motion.path {...d(0.2, 1.8)} d={BODY} />
-        <motion.path {...d(0.9, 0.5)} d="M370 156 V 264 M570 156 V 264 M600 148 V 272" opacity="0.55" />
-        <motion.path {...d(1.1, 0.9)} d="M790 148 L 925 52 L 1105 52 L 1045 148" />
-        <motion.path {...d(1.1, 0.9)} d="M790 272 L 925 368 L 1105 368 L 1045 272" />
-        <motion.path {...d(1.3, 0.6)} d="M790 210 L 1100 205 V 215 Z" opacity="0.7" />
-        <motion.path {...d(1.5, 0.5)} d="M1100 186 H 1122 V 234 H 1100" />
-      </g>
-      <g className="bp-accent" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke">
-        <motion.path {...d(1.6, 0.8)} strokeDasharray="6 6" d="M900 182 H 1100 V 238 H 900 Z" />
-        <motion.path {...d(1.2, 1.2)} strokeDasharray="14 5 2 5" d="M60 210 H 1160" opacity="0.5" />
-        {labels && (
-          <g className="bp-leaders">
-            <motion.path {...d(2, 0.5)} d="M235 182 V 92 H 300" />
-            <motion.path {...d(2.1, 0.5)} d="M470 264 V 338 H 520" />
-            <motion.path {...d(2.2, 0.5)} d="M690 148 V 78 H 610" />
-            <motion.path {...d(2.3, 0.5)} d="M1000 238 V 392 H 930" />
-          </g>
-        )}
-      </g>
-  </>
-);
-
-const callouts = [
-  { key: 'nose', title: 'Nose cone', body: 'Composite, fibreglass + carbon fibre', style: { left: '25.5%', top: '14%' } },
-  { key: 'avionics', title: 'Avionics bay', body: 'Custom flight computer, live telemetry', style: { left: '44%', top: '74%' } },
-  { key: 'recovery', title: 'Recovery', body: 'Dual event: drogue, then main', style: { right: '49.5%', top: '10.5%', textAlign: 'right' } },
-  { key: 'motor', title: 'TIVRA K-560', body: 'Solid motor · Ø94 × 313 mm · 1,030 N peak', style: { right: '23%', top: '87%', textAlign: 'right' } },
-];
-
-const canRender3D = () => {
-  try {
-    const c = document.createElement('canvas');
-    if (!(c.getContext('webgl2') || c.getContext('webgl'))) return false;
-  } catch {
-    return false;
-  }
-  const conn = navigator.connection;
-  if (conn && conn.saveData) return false;
-  if (navigator.deviceMemory && navigator.deviceMemory <= 2) return false;
-  return true;
+/* Frame size → camera: scale, and the pan at the pad and at apogee. */
+const cameraFor = (w, h) => {
+  const scale = Math.max(w / IMG.w, (h * 1.5) / IMG.h);
+  const maxX = IMG.w * scale - w;
+  const maxY = IMG.h * scale - h;
+  return {
+    scale,
+    x0: clamp(PAD.x * scale - w * 0.76, 0, maxX),
+    x1: clamp(APOGEE_X * scale - w * 0.5, 0, maxX),
+    y0: maxY,
+    y1: clamp(VIEW_TOP * scale, 0, maxY),
+  };
 };
-
-const Pitch = () => (
-  <>
-    <p className="hero-pitch-title">
-      One kilometre today.<br /><em>Higher next.</em>
-    </p>
-    <p className="hero-pitch-sub" itemProp="description">
-      GARI is GITAM University's student rocketry team. We design, build and fly a solid-motor
-      rocket and a NavIC-tracked CanSat, and take both to the IN-SPACe National Finals
-      in {FINALS.short}, {FINALS.label}.
-    </p>
-    <div className="actions">
-      <Link to="/competitions" className="btn btn--primary">See both vehicles</Link>
-      <Link to="/sponsors" className="link">Back the launch</Link>
-    </div>
-  </>
-);
 
 const Hero = () => {
   const ref = useRef(null);
-  const bpRef = useRef(null);
-  const altRef = useRef(null);
-  const phaseRef = useRef(null);
-  const fit = useRef(0.6);
+  const frameRef = useRef(null);
   const reduce = useReducedMotion();
-  const inView = useInView(ref, { margin: '200px' });
-  const [three, setThree] = useState(false);
+  const [cam, setCam] = useState(() => cameraFor(window.innerWidth, window.innerHeight));
+  const camera = useMotionValue(cam);
+  const ignition = useMotionValue(0); // 0 → 1: the trail climbing out of the opening view
 
   useEffect(() => {
-    if (reduce || !canRender3D()) return undefined;
-    // Mount the 3D scene after first paint so it never competes with the headline.
-    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 300));
-    const cancel = window.cancelIdleCallback || clearTimeout;
-    const id = idle(() => setThree(true));
-    return () => cancel(id);
-  }, [reduce]);
-
-  // Tell the 3D scene how wide the drawn rocket is, so model and drawing register.
-  useEffect(() => {
+    const el = frameRef.current;
     const measure = () => {
-      if (!bpRef.current) return;
-      fit.current = (bpRef.current.offsetWidth * (1000 / 1200)) / window.innerWidth;
+      const next = cameraFor(el.offsetWidth, el.offsetHeight);
+      setCam(next);
+      camera.set(next);
     };
     measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, []);
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [camera]);
+
+  // Light the motor once the photo has decoded and the loader (first visit only) is out of the way.
+  useEffect(() => {
+    if (reduce) return undefined;
+    let controls;
+    let timer;
+    let alive = true;
+    const img = new Image();
+    img.src = '/media/hero-flight.webp';
+    const go = () => {
+      if (!alive) return;
+      if (document.querySelector('.boot')) {
+        timer = setTimeout(go, 120);
+        return;
+      }
+      controls = animate(ignition, 1, { duration: 2.6, delay: 0.25, ease: [0.5, 0, 0.6, 1] });
+    };
+    img.decode().catch(() => {}).then(go);
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+      if (controls) controls.stop();
+    };
+  }, [ignition, reduce]);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const introOpacity = useScrollMap(scrollYProgress, [0.04, 0.16], [1, 0]);
-  const introY = useScrollMap(scrollYProgress, [0, 0.16], [0, -40]);
-  const bpOpacity = useScrollMap(scrollYProgress, [0.1, 0.2], [1, 0]);
-  const sceneOpacity = useScrollMap(scrollYProgress, [0.08, 0.18], [0, 1]);
-  const skyY = useTransform(scrollYProgress, (p) => `${-75 * (1 - climb(p))}%`);
-  const limbRise = useScrollMap(scrollYProgress, [0.8, 1], [30, 0]);
-  const limbY = useTransform(limbRise, (v) => `${v}%`);
-  const limbOpacity = useScrollMap(scrollYProgress, [0.78, 0.92], [0, 1]);
-  const starsOpacity = useScrollMap(scrollYProgress, [0.6, 0.86], [0, 1]);
-  const hudOpacity = useScrollMap(scrollYProgress, [0.3, 0.38], [0, 1]);
-  const rulerY = useTransform(scrollYProgress, (p) => `${climb(p) * 100}%`);
-  const pitchEvents = useTransform(scrollYProgress, (p) => (p > 0.9 ? 'auto' : 'none'));
-  const pitchOpacity = useScrollMap(scrollYProgress, [0.88, 0.97], [0, 1]);
-  const pitchY = useScrollMap(scrollYProgress, [0.88, 0.97], [36, 0]);
 
-  useMotionValueEvent(scrollYProgress, 'change', (p) => {
-    const alt = Math.round(APOGEE_M * climb(p));
-    if (altRef.current) altRef.current.textContent = alt.toLocaleString('en-IN');
-    if (phaseRef.current) phaseRef.current.textContent = PHASES.find(([end]) => p < end)[1];
+  const tilt = (p) => (reduce ? 0 : smooth(p, 0.04, 0.84));
+  const x = useTransform([scrollYProgress, camera], ([p, c]) => -lerp(c.x0, c.x1, tilt(p)));
+  const y = useTransform([scrollYProgress, camera], ([p, c]) => -lerp(c.y0, c.y1, tilt(p)));
+  // How high the trail has burned, in frame pixels: ahead of the lens at first, then the lens catches up.
+  const front = useTransform([scrollYProgress, camera, ignition], ([p, c, lightUp]) => {
+    if (reduce) return '-100px';
+    // Scrolling before the ignition has played simply hurries it along.
+    const ig = Math.max(lightUp, smooth(p, 0, 0.14));
+    const top = lerp(c.y0, c.y1, tilt(p));
+    const lit = lerp(PAD.y * c.scale, c.y0 - 60, ig);
+    const tip = top + lerp(-60, 170 * c.scale, smooth(p, 0.1, 0.45));
+    const flown = lerp(tip, TOP_Y * c.scale - 60, smooth(p, 0.6, 0.86));
+    return `${(ig < 1 ? Math.max(lit, flown) : flown) - top}px`;
   });
 
-  const heading = (
-    <h1 className="hero-title" itemProp="headline">
-      <span className="sr-only">GARI — GITAM Aerospace Rocketry Initiative. </span>
-      We build rockets<br />that <em>leave the ground.</em>
-    </h1>
-  );
+  const introOpacity = useScrollMap(scrollYProgress, [0.2, 0.4], [1, 0]);
+  const introVisibility = useTransform(scrollYProgress, (p) => (p < 0.4 ? 'visible' : 'hidden'));
+  const endOpacity = useScrollMap(scrollYProgress, [0.46, 0.62], [0, 1]);
+  const endVisibility = useTransform(scrollYProgress, (p) => (p > 0.46 ? 'visible' : 'hidden'));
 
-  if (reduce) {
-    return (
-      <section className="hero hero--static theme-dark" aria-label="GARI — GITAM Aerospace Rocketry Initiative">
-        <div className="container hero-static-inner">
-          {heading}
-          <div className="hero-drawing"><Blueprint animate={false} labels={false} /></div>
-          <div className="hero-pitch hero-pitch--static"><Pitch /></div>
-        </div>
-      </section>
-    );
-  }
+  const size = { width: IMG.w * cam.scale, height: IMG.h * cam.scale };
 
   return (
     <section
       ref={ref}
-      className="hero theme-dark"
+      className={`hero theme-dark${reduce ? ' hero--static' : ''}`}
       aria-label="GARI — GITAM Aerospace Rocketry Initiative"
       itemScope
       itemType="https://schema.org/WPHeader"
     >
       <div className="hero-stage">
-        <motion.div className="hero-sky" style={{ y: skyY }} aria-hidden="true" />
-        <motion.div className="hero-stars" style={{ opacity: starsOpacity }} aria-hidden="true">
-          {STARS.map((s, i) => (
-            <span key={i} style={{ left: s.left, top: s.top, width: s.size, height: s.size, opacity: s.o }} />
-          ))}
-        </motion.div>
-        <motion.div className="hero-limb" style={{ y: limbY, opacity: limbOpacity }} aria-hidden="true" />
+        <div className="hero-frame" ref={frameRef}>
+          <div className="hero-plate">
+            <motion.img src="/media/hero-sky.webp" alt="" style={{ x, y, ...size }} />
+          </div>
+          <motion.div className="hero-plate hero-plate--flight" style={{ '--front': front }}>
+            <motion.img
+              src="/media/hero-flight.webp"
+              alt="Long-exposure photograph of a sounding rocket launch at night: a bright trail climbs from the pad and arcs over among the stars"
+              fetchPriority="high"
+              style={{ x, y, ...size }}
+            />
+          </motion.div>
+        </div>
 
-        {/* 1 — the drawing */}
-        <motion.div className="hero-drawing" ref={bpRef} style={{ opacity: bpOpacity }}>
-          <Blueprint />
-          <ul className="hero-callouts">
-            {callouts.map((c, i) => (
-              <motion.li
-                key={c.key}
-                style={c.style}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: ease.out, delay: 2.3 + i * 0.1 }}
-              >
-                <strong>{c.title}</strong>
-                <span>{c.body}</span>
-              </motion.li>
-            ))}
-          </ul>
+        <motion.div
+          className="hero-copy container"
+          style={reduce ? undefined : { opacity: introOpacity, visibility: introVisibility }}
+        >
+          <h1 className="hero-title" itemProp="headline">
+            <span className="sr-only">GARI — GITAM Aerospace Rocketry Initiative. </span>
+            <span>We build rockets</span> <span>that leave</span> <span>the ground.</span>
+          </h1>
+          <p className="hero-sub" itemProp="description">
+            GARI is the student rocketry team at GITAM University, Hyderabad. Thirty of us,
+            one solid‑motor rocket, and a satellite the size of a drinks can.
+          </p>
+          <div className="actions">
+            <Link to="/competitions#rocket" className="btn btn--primary">See our rocket</Link>
+            <Link to="/apply" className="link">Join the team</Link>
+          </div>
         </motion.div>
 
-        {/* 2 — the model takes over from the drawing */}
-        {three && (
-          <motion.div className="hero-scene" style={{ opacity: sceneOpacity }}>
-            <Suspense fallback={null}>
-              <RocketScene progress={scrollYProgress} fit={fit} active={inView} />
-            </Suspense>
+        {!reduce && (
+          <motion.div
+            className="hero-copy hero-copy--end container"
+            style={{ opacity: endOpacity, visibility: endVisibility }}
+          >
+            <div className="hero-end">
+              <p className="hero-end-title"><span>That one is NASA’s.</span> <span>Ours is built for one kilometre.</span></p>
+              <p className="hero-sub">
+                Our rocket cleared its Critical Design Review in September 2026. It is designed
+                to climb 1 km and come home on two parachutes.
+              </p>
+              <div className="actions">
+                <Link to="/sponsors" className="link">Back the launch</Link>
+              </div>
+            </div>
           </motion.div>
         )}
 
-        <motion.div className="hero-intro container" style={{ opacity: introOpacity, y: introY }}>
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: ease.out, delay: 0.15 }}
-          >
-            {heading}
-          </motion.div>
-          <motion.p
-            className="hero-meta"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.2 }}
-          >
-            <span>Side elevation · CDR cleared Sept 20, 2026</span>
-            <span className="hero-meta-scroll">Scroll to fly it</span>
-          </motion.p>
-        </motion.div>
-
-        {/* 3 — flight readout */}
-        <motion.div className="hero-hud" style={{ opacity: hudOpacity }} aria-hidden="true">
-          <div className="hero-ruler">
-            <motion.div className="hero-ruler-scale" style={{ y: rulerY }}>
-              {[1000, 800, 600, 400, 200, 0].map((m) => (
-                <span key={m} style={{ top: `${100 - m / 10}%` }}>{m}</span>
-              ))}
-            </motion.div>
-            <i className="hero-ruler-mark" />
-          </div>
-          <p className="hero-alt"><span ref={altRef}>0</span><small>m</small></p>
-          <p className="hero-phase" ref={phaseRef}>On the pad</p>
-        </motion.div>
-
-        <motion.div className="hero-pitch container" style={{ opacity: pitchOpacity, y: pitchY, pointerEvents: pitchEvents }}>
-          <Pitch />
-        </motion.div>
+        <p className="hero-credit container">
+          Photo: NASA/Jamie Adkins, Wallops Island, June 2013
+        </p>
       </div>
 
       <p className="sr-only">
