@@ -409,7 +409,7 @@
   top: 0;
   bottom: 0;
   left: -22vw;
-  right: calc(-1 * max(var(--gutter), (100vw - var(--max)) / 2)); /* out to the screen edge */
+  right: min(-1 * var(--gutter), (var(--max) - 100vw) / 2); /* out to the screen edge */
   width: auto !important;
   height: auto !important;
 }
